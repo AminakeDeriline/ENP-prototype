@@ -1,16 +1,18 @@
-import React, { useState } from 'react';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import {
+  ScrollView,
   StyleSheet,
   Text,
-  View,
   TextInput,
-  ScrollView,
   TouchableOpacity,
-  SafeAreaView,
+  View,
 } from 'react-native';
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function RegisterScreen() {
+  const router = useRouter();
   const [fullName, setFullName] = useState('');
   const [matricule, setMatricule] = useState('');
   const [faculty, setFaculty] = useState('');
@@ -161,15 +163,20 @@ export default function RegisterScreen() {
           <View style={styles.noticeBox}>
             <Ionicons name="hardware-chip-outline" size={18} color="#3b82f6" />
             <Text style={styles.noticeText}>
-              Hardware Biometric Binding: Enrolled templates are encrypted using SHA-256 and stored on institutional local security chips.
+              Hardware Biometric Binding: Enrolled templates are encrypted.
             </Text>
           </View>
         </View>
 
         {/* Complete Registration Button */}
-        <TouchableOpacity style={styles.completeButton} onPress={() => alert('Registration Submitted!')}>
+        <TouchableOpacity
+          style={styles.completeButton}
+          onPress={() => router.push('/login')}
+        >
           <Ionicons name="checkmark-circle" size={20} color="#fff" />
-          <Text style={styles.completeButtonText}> Complete Student Registration</Text>
+          <Text style={styles.completeButtonText}>
+            Complete Student Registration
+          </Text>
         </TouchableOpacity>
 
         {/* Login Footer Link */}
